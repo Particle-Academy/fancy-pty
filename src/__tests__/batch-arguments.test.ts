@@ -70,6 +70,14 @@ describe("isBatchProgram", () => {
     it.each(others)("%j is not", (program) => {
         expect(isBatchProgram(program)).toBe(false);
     });
+
+    it("judges a long name in linear time", () => {
+        const gap = " .".repeat(50_000);
+        const start = performance.now();
+        expect(isBatchProgram("x.cmd" + gap + "b")).toBe(false);
+        expect(isBatchProgram("x.cmd" + gap)).toBe(true);
+        expect(performance.now() - start).toBeLessThan(2_000);
+    }, 120_000);
 });
 
 describe("batchArgumentRefusal", () => {

@@ -8,8 +8,13 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-24
+
 ### Security
 
+- **The batch-file check runs in linear time.** A program name with a very long run
+  of dots and spaces made `isBatchProgram` take time proportional to the square of
+  its length. What counts as a batch file is unchanged. Consumers do nothing.
 - Patch the Vite development dependency tree for GHSA-p4f5-76q4-ffq7; dev-server only; the published package is unchanged.
 
 ### Changed

@@ -121,8 +121,11 @@ export interface SpawnRequest {
  * so nothing starts on a request that is going to be refused.
  */
 export function isBatchProgram(program: string): boolean {
-    const name = path.win32.normalize(program).replace(/[\\/. ]+$/, "");
-    return /\.(cmd|bat)$/i.test(name);
+    const name = path.win32.normalize(program);
+    // A loop, because a trailing-run pattern is quadratic on a long run that does not end the name.
+    let end = name.length;
+    while (end > 0 && "\\/. ".includes(name[end - 1]!)) end--;
+    return /\.(cmd|bat)$/i.test(name.slice(Math.max(0, end - 4), end));
 }
 
 /** What `cmd.exe` acts on in an argument, each one measured. See the README. */
